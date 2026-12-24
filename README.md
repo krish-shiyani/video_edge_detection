@@ -7,10 +7,11 @@
 ![RTL](https://img.shields.io/badge/RTL-Verilog-orange?style=flat)
 ![Camera](https://img.shields.io/badge/Camera-OV7670%20320x240-lightgrey?style=flat)
 ![VGA](https://img.shields.io/badge/VGA-640x480%2060Hz-lightgrey?style=flat)
+[![License](https://img.shields.io/badge/License-MIT-green?style=flat)](LICENSE)
 
 This project implements a real-time streaming 3x3 Sobel edge detection system in Verilog for FPGA. It captures `320x240` RGB565 video from an OV7670 camera, converts each pixel to grayscale, computes Sobel gradients and binary edges, stores frames in a dual-bank BRAM ping-pong buffer across clock domains, and outputs a 2x-upscaled `640x480 @ 60 Hz` VGA display.
 
-[Hardware & Software](#hardware-and-software) · [Processing Pipeline](#processing-pipeline) · [Project Layout](#project-layout) · [Open & Build](#open-and-build) · [Simulate](#simulate) · [Input & Output](#input-and-output)
+[Hardware & Software](#hardware-and-software) · [Processing Pipeline](#processing-pipeline) · [Project Layout](#project-layout) · [Open & Build](#open-and-build) · [Simulate](#simulate) · [Input & Output](#input-and-output) · [License](#license)
 
 </div>
 
@@ -92,6 +93,7 @@ video_edge_detection/
 | [video_edge_detection.srcs/sources_1/ip/clk_wiz_0/](video_edge_detection.srcs/sources_1/ip/clk_wiz_0) | Clocking Wizard IP (`50 MHz` to `25 MHz`). |
 | [video_edge_detection.srcs/constrs_1/new/top_fpga.xdc](video_edge_detection.srcs/constrs_1/new/top_fpga.xdc) | Pin assignments and clock constraints for EDGE Spartan-7. |
 | [video_edge_detection.srcs/sim_1/new/tb_top_fpga.v](video_edge_detection.srcs/sim_1/new/tb_top_fpga.v) | Full-system Verilog simulation testbench. |
+| [LICENSE](LICENSE) | MIT License. |
 
 > [!WARNING]
 > Vivado-generated directories such as `.cache`, `.runs`, `.sim`, `.hw`, logs, implementation reports, and `.dcp` checkpoints should not be committed.
@@ -136,3 +138,7 @@ Open [tb_top_fpga.v](video_edge_detection.srcs/sim_1/new/tb_top_fpga.v) as the a
 | `vga_red` | Output | 4 | `A4, C3, D3, B6` | VGA 4-bit red channel (`[3:0]`) |
 | `vga_green` | Output | 4 | `B5, A2, B3, A3` | VGA 4-bit green channel (`[3:0]`) |
 | `vga_blue` | Output | 4 | `C5, B1, B2, A5` | VGA 4-bit blue channel (`[3:0]`) |
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
